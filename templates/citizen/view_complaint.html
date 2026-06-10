@@ -1,0 +1,120 @@
+{% extends 'base.html' %}
+{% block title %}View Complaint{% endblock %}
+{% block content %}
+<div class="page-header">
+  <div class="d-flex justify-content-between align-items-start">
+    <div>
+      <h4><i class="bi bi-file-earmark-text me-2"></i>Complaint Details</h4>
+      <p>Complaint No: <strong>{{ complaint.complaint_number }}</strong></p>
+    </div>
+    <a href="{{ url_for('citizen_dashboard') }}" class="btn btn-outline-secondary btn-sm" style="border-radius:8px;">
+      <i class="bi bi-arrow-left me-1"></i> Back
+    </a>
+  </div>
+</div>
+<div class="row g-4">
+  <div class="col-lg-8">
+    <div class="content-card mb-4">
+      <div class="card-title"><i class="bi bi-info-circle me-2"></i>Complaint Information</div>
+      <div class="row g-3">
+        <div class="col-md-6">
+          <div style="font-size:0.78rem;color:#9ca3af;text-transform:uppercase;letter-spacing:0.5px;">Crime Type</div>
+          <div style="font-size:0.92rem;font-weight:500;margin-top:3px;"><i class="bi bi-shield-exclamation me-1 text-danger"></i>{{ complaint.crime_type }}</div>
+        </div>
+        <div class="col-md-6">
+          <div style="font-size:0.78rem;color:#9ca3af;text-transform:uppercase;letter-spacing:0.5px;">Status</div>
+          <div class="mt-1"><span class="status-badge status-{{ complaint.status.replace(' ','-') }}" style="font-size:0.8rem;">{{ complaint.status }}</span></div>
+        </div>
+        <div class="col-md-6">
+          <div style="font-size:0.78rem;color:#9ca3af;text-transform:uppercase;letter-spacing:0.5px;">Priority</div>
+          <div class="mt-1"><span class="status-badge priority-{{ complaint.priority }}" style="font-size:0.8rem;">{{ complaint.priority }}</span></div>
+        </div>
+        <div class="col-md-6">
+          <div style="font-size:0.78rem;color:#9ca3af;text-transform:uppercase;letter-spacing:0.5px;">Filed On</div>
+          <div style="font-size:0.88rem;margin-top:3px;">{{ complaint.created_at[:10] }}</div>
+        </div>
+        <div class="col-12">
+          <div style="font-size:0.78rem;color:#9ca3af;text-transform:uppercase;letter-spacing:0.5px;">Subject</div>
+          <div style="font-size:0.95rem;font-weight:600;margin-top:3px;color:#0a2e5c;">{{ complaint.subject }}</div>
+        </div>
+        <div class="col-12">
+          <div style="font-size:0.78rem;color:#9ca3af;text-transform:uppercase;letter-spacing:0.5px;">Description</div>
+          <div style="font-size:0.88rem;margin-top:6px;line-height:1.7;background:#f8fafc;border-radius:8px;padding:12px;border:1px solid #e8edf2;">{{ complaint.description }}</div>
+        </div>
+        {% if complaint.incident_date %}
+        <div class="col-md-6">
+          <div style="font-size:0.78rem;color:#9ca3af;text-transform:uppercase;letter-spacing:0.5px;">Incident Date</div>
+          <div style="font-size:0.88rem;margin-top:3px;">{{ complaint.incident_date }}</div>
+        </div>
+        {% endif %}
+        {% if complaint.incident_location %}
+        <div class="col-md-6">
+          <div style="font-size:0.78rem;color:#9ca3af;text-transform:uppercase;letter-spacing:0.5px;">Location / Platform</div>
+          <div style="font-size:0.88rem;margin-top:3px;">{{ complaint.incident_location }}</div>
+        </div>
+        {% endif %}
+        {% if complaint.suspect_info %}
+        <div class="col-12">
+          <div style="font-size:0.78rem;color:#9ca3af;text-transform:uppercase;letter-spacing:0.5px;">Suspect Information</div>
+          <div style="font-size:0.88rem;margin-top:6px;background:#fff7ed;border-radius:8px;padding:10px 12px;border:1px solid #fed7aa;">{{ complaint.suspect_info }}</div>
+        </div>
+        {% endif %}
+        {% if complaint.evidence_file %}
+        <div class="col-12">
+          <div style="font-size:0.78rem;color:#9ca3af;text-transform:uppercase;letter-spacing:0.5px;">Evidence File</div>
+          <div class="mt-2">
+            <a href="{{ url_for('uploaded_file', filename=complaint.evidence_file) }}" target="_blank" class="btn btn-sm btn-outline-primary" style="border-radius:7px;font-size:0.82rem;">
+              <i class="bi bi-paperclip me-1"></i> View Evidence
+            </a>
+          </div>
+        </div>
+        {% endif %}
+      </div>
+    </div>
+
+    <!-- Case Activity -->
+    <div class="content-card">
+      <div class="card-title"><i class="bi bi-clock-history me-2"></i>Case Activity</div>
+      {% if updates %}
+      <div class="timeline">
+        {% for u in updates %}
+        <div class="timeline-item">
+          <div class="timeline-dot"></div>
+          <div class="timeline-content">
+            <div style="font-weight:500;">
+              Status changed: <span class="status-badge status-{{ u.old_status.replace(' ','-') }}" style="font-size:0.7rem;">{{ u.old_status }}</span>
+              → <span class="status-badge status-{{ u.new_status.replace(' ','-') }}" style="font-size:0.7rem;">{{ u.new_status }}</span>
+            </div>
+            {% if u.remarks %}<div style="margin-top:5px;color:#374151;">{{ u.remarks }}</div>{% endif %}
+            <div class="timeline-meta"><i class="bi bi-person me-1"></i>{{ u.full_name }} &nbsp;·&nbsp; {{ u.created_at[:16] }}</div>
+          </div>
+        </div>
+        {% endfor %}
+      </div>
+      {% else %}
+      <div class="text-center py-3">
+        <i class="bi bi-clock" style="font-size:2rem;color:#d1d5db;"></i>
+        <p class="mt-2 text-muted" style="font-size:0.85rem;">No activity yet. Your complaint is under review.</p>
+      </div>
+      {% endif %}
+    </div>
+  </div>
+
+  <div class="col-lg-4">
+    <div class="content-card mb-4" style="background:{% if complaint.status=='Resolved' or complaint.status=='Closed' %}#f0fdf4{% elif complaint.status=='Pending' %}#fff7ed{% else %}#eff6ff{% endif %};border:1px solid {% if complaint.status=='Resolved' or complaint.status=='Closed' %}#bbf7d0{% elif complaint.status=='Pending' %}#fed7aa{% else %}#bfdbfe{% endif %};">
+      <div class="card-title">Current Status</div>
+      <div class="text-center py-2">
+        <i class="bi {% if complaint.status=='Resolved' or complaint.status=='Closed' %}bi-check-circle-fill text-success{% elif complaint.status=='Pending' %}bi-hourglass-split text-warning{% else %}bi-search text-primary{% endif %}" style="font-size:2.5rem;"></i>
+        <div style="font-family:'Rajdhani',sans-serif;font-size:1.4rem;font-weight:700;margin-top:8px;color:#0a2e5c;">{{ complaint.status }}</div>
+        <p style="font-size:0.8rem;color:#6c757d;margin-top:4px;">Last updated: {{ complaint.updated_at[:10] }}</p>
+      </div>
+    </div>
+    <div class="content-card" style="background:#f0f9ff;border:1px solid #bae6fd;">
+      <div class="card-title" style="color:#0369a1;"><i class="bi bi-telephone me-2"></i>Need Help?</div>
+      <div style="font-size:1.7rem;font-weight:700;color:#0a2e5c;font-family:'Rajdhani',sans-serif;">1930</div>
+      <p style="font-size:0.8rem;color:#6c757d;margin:3px 0 0;">National Cyber Crime Helpline</p>
+      <p style="font-size:0.8rem;color:#6c757d;">Available 24×7</p>
+    </div>
+  </div>
+</div>
+{% endblock %}

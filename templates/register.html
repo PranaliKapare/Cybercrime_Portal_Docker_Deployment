@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/><meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+  <title>Register | Cyber Crime Portal</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet"/>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet"/>
+  <link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@600;700&family=Inter:wght@400;500&display=swap" rel="stylesheet"/>
+  <style>
+    :root{--primary:#0a2e5c;--accent:#e63946;--gold:#f4a261;}
+    body{font-family:'Inter',sans-serif;background:linear-gradient(135deg,#0a2e5c,#1a4a8a);min-height:100vh;display:flex;align-items:center;}
+    h1,h2,h3,h4{font-family:'Rajdhani',sans-serif;}
+    .card-wrap{background:#fff;border-radius:20px;max-width:540px;width:100%;margin:0 auto;box-shadow:0 30px 80px rgba(0,0,0,0.3);overflow:hidden;}
+    .card-header-custom{background:var(--primary);padding:26px 34px;display:flex;align-items:center;gap:12px;}
+    .logo-icon{width:42px;height:42px;background:var(--accent);border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:1.2rem;color:#fff;}
+    .card-header-custom h3{font-weight:700;color:#fff;margin:0;font-size:1.4rem;}
+    .card-header-custom h3 span{color:var(--gold);}
+    .card-body-custom{padding:34px;}
+    .form-control,.form-select{border-radius:8px;border:1.5px solid #e0e7ef;padding:9px 13px;font-size:0.88rem;transition:border-color 0.2s;}
+    .form-control:focus,.form-select:focus{border-color:var(--primary);box-shadow:0 0 0 3px rgba(10,46,92,0.1);}
+    .form-label{font-size:0.84rem;font-weight:500;color:#374151;}
+    .ig-text{border:1.5px solid #e0e7ef;background:#f8fafc;color:#6c757d;border-radius:8px 0 0 8px;}
+    .btn-reg{background:var(--primary);color:#fff;border:none;width:100%;padding:12px;border-radius:10px;font-size:0.95rem;font-weight:600;transition:all 0.2s;}
+    .btn-reg:hover{background:#0d3b78;transform:translateY(-1px);}
+    .sec-label{font-size:0.72rem;font-weight:600;color:var(--primary);text-transform:uppercase;letter-spacing:1px;margin-bottom:10px;padding-bottom:6px;border-bottom:2px solid #f0f0f0;}
+    .alert{border-radius:8px;font-size:0.86rem;}
+  </style>
+</head>
+<body>
+<div class="container py-4">
+  <div class="card-wrap">
+    <div class="card-header-custom">
+      <div class="logo-icon"><i class="bi bi-shield-fill-check"></i></div>
+      <div>
+        <h3>Cyber<span>Crime</span> Portal</h3>
+        <p style="color:rgba(255,255,255,0.55);font-size:0.78rem;margin:0;">Citizen Registration</p>
+      </div>
+    </div>
+    <div class="card-body-custom">
+      {% with messages = get_flashed_messages(with_categories=true) %}
+        {% for cat,msg in messages %}
+          <div class="alert alert-{{ 'danger' if cat=='error' else cat }}">{{msg}}</div>
+        {% endfor %}
+      {% endwith %}
+      <form method="POST">
+        <p class="sec-label"><i class="bi bi-person me-1"></i>Personal Information</p>
+        <div class="row g-3 mb-3">
+          <div class="col-12">
+            <label class="form-label">Full Name *</label>
+            <div class="input-group">
+              <span class="input-group-text ig-text"><i class="bi bi-person"></i></span>
+              <input type="text" name="full_name" class="form-control" placeholder="Enter your full name" required/>
+            </div>
+          </div>
+          <div class="col-md-6">
+            <label class="form-label">Email Address *</label>
+            <div class="input-group">
+              <span class="input-group-text ig-text"><i class="bi bi-envelope"></i></span>
+              <input type="email" name="email" class="form-control" placeholder="your@email.com" required/>
+            </div>
+          </div>
+          <div class="col-md-6">
+            <label class="form-label">Mobile Number</label>
+            <div class="input-group">
+              <span class="input-group-text ig-text"><i class="bi bi-telephone"></i></span>
+              <input type="tel" name="phone" class="form-control" placeholder="10-digit number"/>
+            </div>
+          </div>
+        </div>
+        <p class="sec-label mt-2"><i class="bi bi-lock me-1"></i>Security</p>
+        <div class="row g-3 mb-4">
+          <div class="col-md-6">
+            <label class="form-label">Password *</label>
+            <input type="password" name="password" class="form-control" placeholder="Min 6 characters" required minlength="6"/>
+          </div>
+          <div class="col-md-6">
+            <label class="form-label">Confirm Password *</label>
+            <input type="password" name="confirm_password" class="form-control" placeholder="Re-enter password" required/>
+          </div>
+        </div>
+        <div class="form-check mb-4">
+          <input class="form-check-input" type="checkbox" id="terms" required/>
+          <label class="form-check-label" for="terms" style="font-size:0.82rem;">I agree that the information provided is accurate and I accept the <a href="#" style="color:var(--primary);">Terms of Use</a></label>
+        </div>
+        <button type="submit" class="btn-reg"><i class="bi bi-person-plus me-2"></i>Create Account</button>
+      </form>
+      <div class="text-center mt-3">
+        <span style="font-size:0.85rem;color:#6c757d;">Already registered? </span>
+        <a href="{{ url_for('login') }}" style="color:var(--primary);font-weight:600;font-size:0.85rem;text-decoration:none;">Sign In</a>
+      </div>
+    </div>
+  </div>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

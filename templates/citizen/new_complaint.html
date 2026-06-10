@@ -1,0 +1,101 @@
+{% extends 'base.html' %}
+{% block title %}File Complaint{% endblock %}
+{% block content %}
+<div class="page-header">
+  <h4><i class="bi bi-plus-circle me-2"></i>File New Complaint</h4>
+  <p>Provide accurate details. All information is strictly confidential.</p>
+</div>
+<form method="POST" enctype="multipart/form-data">
+  <div class="row g-4">
+    <div class="col-lg-8">
+      <div class="content-card mb-4">
+        <div class="card-title"><i class="bi bi-info-circle me-2"></i>Complaint Details</div>
+        <div class="row g-3">
+          <div class="col-md-6">
+            <label class="form-label">Type of Cyber Crime *</label>
+            <select name="crime_type" class="form-select" required>
+              <option value="">-- Select Crime Type --</option>
+              {% for ct in crime_types %}<option value="{{ ct }}">{{ ct }}</option>{% endfor %}
+            </select>
+          </div>
+          <div class="col-md-6">
+            <label class="form-label">Priority Level</label>
+            <select name="priority" class="form-select">
+              <option value="Low">Low</option>
+              <option value="Medium" selected>Medium</option>
+              <option value="High">High</option>
+              <option value="Critical">Critical</option>
+            </select>
+          </div>
+          <div class="col-12">
+            <label class="form-label">Subject / Title *</label>
+            <input type="text" name="subject" class="form-control" placeholder="Brief title of the complaint" required maxlength="200"/>
+          </div>
+          <div class="col-12">
+            <label class="form-label">Detailed Description *</label>
+            <textarea name="description" class="form-control" rows="6"
+              placeholder="Describe the incident — what happened, when, URLs or account numbers involved, amount lost, etc."
+              required minlength="30"></textarea>
+            <div style="font-size:0.75rem;color:#9ca3af;margin-top:3px;">Be as specific as possible. Minimum 30 characters.</div>
+          </div>
+        </div>
+      </div>
+      <div class="content-card mb-4">
+        <div class="card-title"><i class="bi bi-calendar-event me-2"></i>Incident Information</div>
+        <div class="row g-3">
+          <div class="col-md-6">
+            <label class="form-label">Date of Incident</label>
+            <input type="date" name="incident_date" class="form-control" id="incDate"/>
+          </div>
+          <div class="col-md-6">
+            <label class="form-label">Location / Platform</label>
+            <input type="text" name="incident_location" class="form-control" placeholder="City, website, or platform name"/>
+          </div>
+          <div class="col-12">
+            <label class="form-label">Suspect Information (optional)</label>
+            <textarea name="suspect_info" class="form-control" rows="3"
+              placeholder="Phone number, email, social media handle, or any suspect details..."></textarea>
+          </div>
+        </div>
+      </div>
+      <div class="content-card">
+        <div class="card-title"><i class="bi bi-paperclip me-2"></i>Evidence Upload</div>
+        <div style="border:2px dashed #d1d5db;border-radius:10px;padding:26px;text-align:center;background:#f9fafb;">
+          <i class="bi bi-cloud-upload" style="font-size:2.2rem;color:#9ca3af;"></i>
+          <p style="color:#6c757d;margin:8px 0 3px;font-size:0.9rem;">Upload screenshots, documents, or files</p>
+          <p style="font-size:0.75rem;color:#9ca3af;margin-bottom:12px;">PDF, JPG, PNG, DOC, DOCX — Max 16MB</p>
+          <input type="file" name="evidence_file" class="form-control" accept=".pdf,.jpg,.jpeg,.png,.doc,.docx" style="max-width:280px;margin:0 auto;"/>
+        </div>
+      </div>
+    </div>
+    <div class="col-lg-4">
+      <div class="content-card mb-4" style="border-left:4px solid #e63946;">
+        <div class="card-title" style="color:#e63946;"><i class="bi bi-exclamation-triangle me-2"></i>Important Notice</div>
+        <ul style="font-size:0.82rem;color:#4b5563;padding-left:16px;line-height:2.1;margin:0;">
+          <li>Filing false complaint is punishable by law</li>
+          <li>Provide accurate and complete information</li>
+          <li>Your details are strictly confidential</li>
+          <li>Never share OTP or banking details</li>
+        </ul>
+      </div>
+      <div class="content-card mb-4" style="background:#f0f9ff;border:1px solid #bae6fd;">
+        <div class="card-title" style="color:#0369a1;"><i class="bi bi-telephone me-2"></i>Emergency Helpline</div>
+        <div style="font-size:1.9rem;font-weight:700;color:#0a2e5c;font-family:'Rajdhani',sans-serif;">1930</div>
+        <p style="font-size:0.8rem;color:#6c757d;margin:3px 0 0;">National Cyber Crime Helpline</p>
+        <p style="font-size:0.8rem;color:#6c757d;margin:0;">Available 24×7</p>
+      </div>
+      <div class="content-card">
+        <div class="card-title"><i class="bi bi-send me-2"></i>Submit</div>
+        <p style="font-size:0.82rem;color:#6c757d;margin-bottom:14px;">Review all details before submitting. You will receive a unique complaint number.</p>
+        <button type="submit" class="btn w-100 mb-2" style="background:#0a2e5c;color:#fff;border:none;padding:11px;border-radius:10px;font-weight:600;font-size:0.92rem;">
+          <i class="bi bi-send-fill me-2"></i>Submit Complaint
+        </button>
+        <a href="{{ url_for('citizen_dashboard') }}" class="btn btn-outline-secondary w-100" style="border-radius:10px;font-size:0.88rem;">Cancel</a>
+      </div>
+    </div>
+  </div>
+</form>
+{% endblock %}
+{% block extra_js %}
+<script>document.getElementById('incDate').max = new Date().toISOString().split('T')[0];</script>
+{% endblock %}

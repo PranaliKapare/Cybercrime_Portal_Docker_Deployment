@@ -1,0 +1,126 @@
+{% extends 'base.html' %}
+{% block title %}Manage Complaint{% endblock %}
+{% block content %}
+<div class="page-header">
+  <div class="d-flex justify-content-between align-items-start">
+    <div>
+      <h4><i class="bi bi-pencil-square me-2"></i>Manage Complaint</h4>
+      <p>Complaint No: <strong>{{ complaint.complaint_number }}</strong></p>
+    </div>
+    <a href="{{ url_for('admin_dashboard') }}" class="btn btn-outline-secondary btn-sm" style="border-radius:8px;">
+      <i class="bi bi-arrow-left me-1"></i> Back
+    </a>
+  </div>
+</div>
+<div class="row g-4">
+  <div class="col-lg-8">
+    <div class="content-card mb-4">
+      <div class="card-title"><i class="bi bi-info-circle me-2"></i>Complaint Details</div>
+      <div class="row g-3">
+        <div class="col-md-4">
+          <div style="font-size:0.75rem;color:#9ca3af;text-transform:uppercase;letter-spacing:0.5px;">Crime Type</div>
+          <div style="font-size:0.9rem;font-weight:500;margin-top:3px;"><i class="bi bi-shield-exclamation me-1 text-danger"></i>{{ complaint.crime_type }}</div>
+        </div>
+        <div class="col-md-4">
+          <div style="font-size:0.75rem;color:#9ca3af;text-transform:uppercase;letter-spacing:0.5px;">Priority</div>
+          <div class="mt-1"><span class="status-badge priority-{{ complaint.priority }}">{{ complaint.priority }}</span></div>
+        </div>
+        <div class="col-md-4">
+          <div style="font-size:0.75rem;color:#9ca3af;text-transform:uppercase;letter-spacing:0.5px;">Current Status</div>
+          <div class="mt-1"><span class="status-badge status-{{ complaint.status.replace(' ','-') }}">{{ complaint.status }}</span></div>
+        </div>
+        <div class="col-12">
+          <div style="font-size:0.75rem;color:#9ca3af;text-transform:uppercase;letter-spacing:0.5px;">Subject</div>
+          <div style="font-size:0.95rem;font-weight:600;margin-top:3px;color:#0a2e5c;">{{ complaint.subject }}</div>
+        </div>
+        <div class="col-12">
+          <div style="font-size:0.75rem;color:#9ca3af;text-transform:uppercase;letter-spacing:0.5px;">Description</div>
+          <div style="font-size:0.86rem;margin-top:6px;line-height:1.7;background:#f8fafc;border-radius:8px;padding:12px;border:1px solid #e8edf2;">{{ complaint.description }}</div>
+        </div>
+        {% if complaint.incident_date %}<div class="col-md-6"><div style="font-size:0.75rem;color:#9ca3af;text-transform:uppercase;letter-spacing:0.5px;">Incident Date</div><div style="font-size:0.88rem;margin-top:3px;">{{ complaint.incident_date }}</div></div>{% endif %}
+        {% if complaint.incident_location %}<div class="col-md-6"><div style="font-size:0.75rem;color:#9ca3af;text-transform:uppercase;letter-spacing:0.5px;">Location</div><div style="font-size:0.88rem;margin-top:3px;">{{ complaint.incident_location }}</div></div>{% endif %}
+        {% if complaint.suspect_info %}<div class="col-12"><div style="font-size:0.75rem;color:#9ca3af;text-transform:uppercase;letter-spacing:0.5px;">Suspect Info</div><div style="font-size:0.86rem;margin-top:6px;background:#fff7ed;border-radius:8px;padding:10px 12px;border:1px solid #fed7aa;">{{ complaint.suspect_info }}</div></div>{% endif %}
+        {% if complaint.evidence_file %}<div class="col-12"><div style="font-size:0.75rem;color:#9ca3af;text-transform:uppercase;letter-spacing:0.5px;">Evidence</div><div class="mt-2"><a href="{{ url_for('uploaded_file', filename=complaint.evidence_file) }}" target="_blank" class="btn btn-sm btn-outline-primary" style="border-radius:7px;font-size:0.82rem;"><i class="bi bi-paperclip me-1"></i> View File</a></div></div>{% endif %}
+      </div>
+    </div>
+
+    <!-- Update Status -->
+    <div class="content-card mb-4" style="border-left:4px solid #0a2e5c;">
+      <div class="card-title"><i class="bi bi-arrow-repeat me-2"></i>Update Status</div>
+      <form method="POST">
+        <input type="hidden" name="action" value="update_status"/>
+        <div class="row g-3">
+          <div class="col-md-5">
+            <label class="form-label">New Status</label>
+            <select name="status" class="form-select">
+              {% for s in statuses %}
+              <option value="{{ s }}" {% if s==complaint.status %}selected{% endif %}>{{ s }}</option>
+              {% endfor %}
+            </select>
+          </div>
+          <div class="col-md-7">
+            <label class="form-label">Remarks / Notes</label>
+            <input type="text" name="remarks" class="form-control" placeholder="Add remarks for this status update..."/>
+          </div>
+          <div class="col-12">
+            <button type="submit" class="btn" style="background:#0a2e5c;color:#fff;border:none;padding:9px 22px;border-radius:8px;font-weight:500;font-size:0.88rem;">
+              <i class="bi bi-check-lg me-1"></i> Update Status
+            </button>
+          </div>
+        </div>
+      </form>
+    </div>
+
+    <!-- Activity Log -->
+    <div class="content-card">
+      <div class="card-title"><i class="bi bi-clock-history me-2"></i>Activity Log</div>
+      {% if updates %}
+      <div class="timeline">
+        {% for u in updates %}
+        <div class="timeline-item">
+          <div class="timeline-dot"></div>
+          <div class="timeline-content">
+            <div style="font-weight:500;font-size:0.85rem;">
+              <span class="status-badge status-{{ u.old_status.replace(' ','-') }}" style="font-size:0.68rem;">{{ u.old_status }}</span>
+              → <span class="status-badge status-{{ u.new_status.replace(' ','-') }}" style="font-size:0.68rem;">{{ u.new_status }}</span>
+            </div>
+            {% if u.remarks %}<div style="margin-top:5px;color:#374151;font-size:0.84rem;">{{ u.remarks }}</div>{% endif %}
+            <div class="timeline-meta"><i class="bi bi-person me-1"></i>{{ u.full_name }} · {{ u.created_at[:16] }}</div>
+          </div>
+        </div>
+        {% endfor %}
+      </div>
+      {% else %}
+      <p class="text-muted text-center py-3" style="font-size:0.85rem;">No activity yet.</p>
+      {% endif %}
+    </div>
+  </div>
+
+  <div class="col-lg-4">
+    <div class="content-card mb-4" style="background:#f8fafc;">
+      <div class="card-title"><i class="bi bi-person me-2"></i>Citizen Information</div>
+      <div class="mb-2">
+        <div style="font-size:0.75rem;color:#9ca3af;text-transform:uppercase;letter-spacing:0.5px;">Name</div>
+        <div style="font-size:0.9rem;font-weight:500;">{{ complaint.citizen_name }}</div>
+      </div>
+      <div class="mb-2">
+        <div style="font-size:0.75rem;color:#9ca3af;text-transform:uppercase;letter-spacing:0.5px;">Email</div>
+        <div style="font-size:0.86rem;">{{ complaint.citizen_email }}</div>
+      </div>
+      {% if complaint.citizen_phone %}
+      <div>
+        <div style="font-size:0.75rem;color:#9ca3af;text-transform:uppercase;letter-spacing:0.5px;">Phone</div>
+        <div style="font-size:0.86rem;">{{ complaint.citizen_phone }}</div>
+      </div>
+      {% endif %}
+    </div>
+    <div class="content-card">
+      <div class="card-title">Quick Actions</div>
+      <div class="d-grid gap-2">
+        <a href="mailto:{{ complaint.citizen_email }}" class="btn btn-outline-primary btn-sm" style="border-radius:8px;font-size:0.85rem;"><i class="bi bi-envelope me-1"></i> Email Citizen</a>
+        <a href="{{ url_for('admin_dashboard') }}" class="btn btn-outline-secondary btn-sm" style="border-radius:8px;font-size:0.85rem;"><i class="bi bi-grid me-1"></i> All Complaints</a>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}
