@@ -1,47 +1,29 @@
-# Cyber Crime Portal
-**Flask + SQLite/MySQL + Bootstrap | Minor Project**
+# Cybercrime Portal Deployment on AWS using Docker
 
-## Modules
-- **Citizen Module** — Register, file complaints, track status
-- **Admin Module** — Manage complaints, update status, view citizens
+## Project Overview
+A Flask-based Cybercrime Portal application deployed on AWS EC2 using Docker.
 
-## Quick Start
-```bash
-pip install -r requirements.txt
-python app.py
-```
-Visit: http://localhost:5000
+## Technologies Used
+- AWS EC2
+- Docker
+- Python Flask
+- SQLite
+- Linux
 
-## Login Credentials
-| Role   | Email                        | Password |
-|--------|------------------------------|----------|
-| Admin  | admin@cybercrime.gov.in      | admin123 |
-| Citizen| Register via /register       | —        |
+## Features
+- Citizen Registration & Login
+- Complaint Registration
+- Complaint Tracking
+- Admin Dashboard
+- File Upload Support
 
-## For MySQL (Production)
-1. Run `schema_mysql.sql` in MySQL
-2. Update `config.py` with your DB credentials
-3. Install `flask-mysqldb` and update `app.py` DB calls
+## Deployment Steps
+1. Launch EC2 Instance
+2. Install Docker
+3. Build Docker Image
+4. Run Docker Container
+5. Configure Security Groups
+6. Access Application via Browser
 
-## Project Structure
-```
-cybercrime_portal/
-├── app.py              ← Main Flask application
-├── config.py           ← Configuration (MySQL settings)
-├── requirements.txt
-├── schema_mysql.sql    ← MySQL schema for production
-├── templates/
-│   ├── base.html       ← Base layout with sidebar
-│   ├── index.html      ← Landing page
-│   ├── login.html
-│   ├── register.html
-│   ├── citizen/
-│   │   ├── dashboard.html
-│   │   ├── new_complaint.html
-│   │   └── view_complaint.html
-│   └── admin/
-│       ├── dashboard.html
-│       ├── view_complaint.html
-│       └── citizens.html
-└── uploads/            ← Evidence file uploads
-```
+## Architecture
+User → AWS EC2 → Docker Container → Flask Application → SQLite Database
